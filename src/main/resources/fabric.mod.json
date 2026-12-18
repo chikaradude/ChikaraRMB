@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "chikararmb",
+  "version": "${version}",
+  "name": "ChikaraRMB",
+  "description": "Personal improvements for RMB behaviour.",
+  "authors": [
+    "Maciej \"ChikaraDude\" Panocha"
+  ],
+  "contact": {
+    "website": "https://panocha.pl"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/chikararmb/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "pl.panocha.chikararmb.client.ChikaraRMBClient"
+    ],
+    "main": [
+      "pl.panocha.chikararmb.ChikaraRMB"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version}"
+  }
+}
