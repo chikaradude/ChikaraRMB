@@ -13,14 +13,12 @@
   "license": "All-Rights-Reserved",
   "icon": "assets/chikararmb/icon.png",
   "environment": "*",
-  "entrypoints": {
-    "client": [
-      "pl.panocha.chikararmb.client.ChikaraRMBClient"
-    ],
-    "main": [
-      "pl.panocha.chikararmb.ChikaraRMB"
-    ]
-  },
+  "mixins": [
+    {
+      "config": "chikararmb.mixins.json",
+      "environment": "client"
+    }
+  ],
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": "${minecraft_version}"
