@@ -7,6 +7,7 @@ import net.minecraft.client.Options;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -21,22 +22,44 @@ public abstract class ChikaraRMBMixin {
     @Final
     public Options options;
 
+    @Unique
+    private static final InputConstants.Key RMB =
+            InputConstants.Type.MOUSE.getOrCreate(
+                    InputConstants.MOUSE_BUTTON_RIGHT
+            );
+
+    @Unique
+    private int counter;
+
+    @Unique
+    private boolean chikararmb$wasHeld;
+
     @Inject(method = "handleKeybinds", at = @At("HEAD"))
     private void chikararmb$removeRightClickDelay(CallbackInfo ci) {
-
-        InputConstants.Key RMB =
-                InputConstants.Type.MOUSE.getOrCreate(
-                        InputConstants.MOUSE_BUTTON_RIGHT
-                );
 
         boolean isBoundToRMB =
                 this.options.keyUse.matches(RMB);
 
         boolean isHeld =
-                this.options.keyUse.isDown();
+                isBoundToRMB && this.options.keyUse.isDown();
 
-        if (isBoundToRMB && isHeld) {
-            this.rightClickDelay = 0;
+        if (isHeld) {
+
+            if (!chikararmb$wasHeld) {
+                counter = 0;
+            }
+
+            this.rightClickDelay = switch (counter++) {
+                case 0 -> 4;
+                case 1 -> 2;
+                case 2 -> 1;
+                default -> 0;
+            };
+
+        } else {
+            counter = 0;
         }
+
+        chikararmb$wasHeld = isHeld;
     }
 }
