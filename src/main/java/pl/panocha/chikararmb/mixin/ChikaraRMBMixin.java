@@ -51,8 +51,8 @@ public abstract class ChikaraRMBMixin {
 
             this.rightClickDelay = switch (counter++) {
                 case 0 -> 4;
-                case 1 -> 2;
-                case 2 -> 1;
+                case 1, 2 -> 2;
+                case 3 -> 1;
                 default -> 0;
             };
 
